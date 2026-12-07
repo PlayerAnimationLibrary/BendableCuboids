@@ -22,12 +22,10 @@
       "com.zigythebird.bendable_cuboids.fabric.BendableCuboidsModFabric"
     ]
   },
-  "mixins": [
-    "bendable_cuboids.mixins.json"
-  ],
+  "mixins": ${graft_fabric_mixins},
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "minecraft": ">=26.3"
+    "minecraft": ">=${minecraft_version}"
   },
   "breaks": {
     "player_animation_library": "<${player_anim_version}"

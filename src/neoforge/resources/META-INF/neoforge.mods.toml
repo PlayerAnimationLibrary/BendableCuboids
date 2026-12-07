@@ -14,20 +14,22 @@ Adds model cubes that can be bent, for example like arms in MC Story Mode!
 '''
 iconFile = "/assets/bendable_cuboids/icon.png"
 
-[[mixins]]
-config = "bendable_cuboids.mixins.json"
+${graft_neoforge_mixins}
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
 
 [[dependencies.bendable_cuboids]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.33-beta,)"
+versionRange = "[26.1.0.19-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.bendable_cuboids]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "CLIENT"
 

@@ -21,4 +21,13 @@ public class PlayerBendHelper {
     public static void applyTorsoBendToMatrix(PoseStack poseStack, float bend) {
         BendUtil.applyBendToMatrix(poseStack, 0, 0.375F, 0, bend);
     }
+
+    /**
+     * Moves the pose stack, set up in the part's space, onto the half of the part's cuboid that the bend turns.
+     */
+    public static void applyBendToMatrix(PoseStack poseStack, ModelPart modelPart) {
+        BendableCube cube = ((BendableModelPart) modelPart).bc$getCuboid(0);
+        if (cube == null || cube.getBend() == 0) return;
+        BendUtil.applyBendToMatrix(poseStack, cube.getBendX() / 16, cube.getBendY() / 16, cube.getBendZ() / 16, cube.getBend());
+    }
 }
