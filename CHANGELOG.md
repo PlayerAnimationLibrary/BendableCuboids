@@ -1,3 +1,3 @@
-- Support Minecraft 26.1, 26.2 and 26.3 with one jar
+- Support Minecraft 26.1, 26.2, 26.3 and 26.4 with one jar
 - Bend Player Animation Library's custom models held in the hand with the arm
-- Require Player Animation Library 1.2.11
+- Require Player Animation Library 1.3.0

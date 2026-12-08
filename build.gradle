@@ -44,7 +44,6 @@ graft {
     modId = "bendable_cuboids"
 
     expand(
-            fabric_loader_version: rootProject.fabric_loader_version,
             player_anim_version: rootProject.player_anim_version
     )
 
@@ -63,6 +62,7 @@ graft {
     neoforge {}
 
     version(rootProject.minecraft_version) {
+        expand(fabric_minecraft_version: rootProject.minecraft_version.replace("-rc-", "-rc."))
         fabric {
             loaderVersion(rootProject.fabric_loader_version)
             fabricApi(rootProject.fabric_api_version)
@@ -72,7 +72,19 @@ graft {
         }
     }
 
+    version(rootProject.minecraft_version_26_3) {
+        expand(fabric_minecraft_version: rootProject.minecraft_version_26_3)
+        fabric {
+            loaderVersion(rootProject.fabric_loader_version)
+            fabricApi(rootProject.fabric_api_version_26_3)
+        }
+        neoforge {
+            loaderVersion(rootProject.neoforge_version_26_3)
+        }
+    }
+
     version(rootProject.minecraft_version_26_2) {
+        expand(fabric_minecraft_version: rootProject.minecraft_version_26_2)
         fabric {
             loaderVersion(rootProject.fabric_loader_version)
             fabricApi(rootProject.fabric_api_version_26_2)
@@ -83,6 +95,7 @@ graft {
     }
 
     version(rootProject.minecraft_version_26_1) {
+        expand(fabric_minecraft_version: rootProject.minecraft_version_26_1)
         fabric {
             loaderVersion(rootProject.fabric_loader_version)
             fabricApi(rootProject.fabric_api_version_26_1)
@@ -98,7 +111,7 @@ graft {
 
         fabricDepends(
                 minecraft: ">=${rootProject.minecraft_version_26_1}",
-                fabricloader: ">=${rootProject.fabric_loader_version}"
+                fabricloader: ">=0.19.5"
         )
         neoforgeDepends(
                 minecraft: "[${rootProject.minecraft_version_26_1},)",
