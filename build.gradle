@@ -2,7 +2,7 @@ import org.redlance.dima_dencep.gradle.publish2discord.tasks.PublishDiscordTask
 
 plugins {
     id "org.redlance.dima_dencep.gradle.PublishToDiscord" version "1.0.8"
-    id "org.redlance.graft" version "0.2.2"
+    id "org.redlance.graft" version "0.2.3"
     id "maven-publish"
 }
 
